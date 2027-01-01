@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkhave Studio</title>
+  <link rel="shortcut icon" href="./assets/imgs/logo.png" type="image/x-icon">
+  <style>
+    @font-face 
+    {
+      font-family: "Cinzel";
+      src: url("../assets/fonts/Cinzel-VariableFont_wght.ttf") format("woff2");
+    }
+
+    @font-face 
+    {
+      font-family: "Literata";
+      src: url("../assets/fonts/Literata-VariableFont_opsz\,wght.ttf") format("woff2");
+    }
+
+    :root {
+      --bg-root: #0b0e14;
+      --bg-panel: #11161f;
+      --bg-panel-alt: #161c27;
+      --bg-hover: #1e2636;
+      --border: #252e40;
+      --border-strong: #34415a;
+      --text-main: #d7deea;
+      --text-muted: #7f8ca3;
+      --text-dim: #536077;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --purple: #c084fc;
+      --cyan: #22d3ee;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-root);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+
+    /* ===== Layout Principal ===== */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 50px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      font-family: 'Cinzel';
+    }
+
+    .prg-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 160px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .toolbar-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    button, .btn-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    button:hover, .btn-label:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--green);
+    }
+    .btn-primary:hover {
+      background: rgba(52, 211, 153, 0.24);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--red);
+    }
+    .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+    }
+    .btn-accent:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .btn-icon {
+      padding: 5px 8px;
+    }
+
+    /* Workspace 3 colunas */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr 390px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .workspace.sidebar-collapsed {
+      grid-template-columns: 0px 1fr 390px;
+    }
+
+    /* ===== Painel Esquerdo (Sidebar) ===== */
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-section.labels-box {
+      flex: 0 0 34%;
+    }
+
+    .sidebar-section.opcodes-box {
+      flex: 1;
+    }
+
+    .panel-header {
+      height: 36px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .scroll-area::-webkit-scrollbar { width: 7px; height: 7px; }
+    .scroll-area::-webkit-scrollbar-track { background: transparent; }
+    .scroll-area::-webkit-scrollbar-thumb { background: #263042; border-radius: 4px; }
+    .scroll-area::-webkit-scrollbar-thumb:hover { background: #34415a; }
+
+    .label-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .label-item:hover { background: var(--bg-hover); }
+    .label-item .line-no { color: var(--text-dim); font-size: 11px; }
+
+    .op-group-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      margin: 10px 4px 4px;
+    }
+    .op-group-title:first-child { margin-top: 2px; }
+
+    .op-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .op-item:hover { background: var(--bg-hover); }
+
+    .op-sig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .op-sig span { color: var(--text-muted); font-size: 10.5px; }
+
+    .op-desc {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .op-insert {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .op-item:hover .op-insert {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===== Painel Central (Editor) ===== */
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #0d1118;
+      border-right: 1px solid var(--border);
+    }
+
+    .editor-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .gutter {
+      width: 52px;
+      background: #0b0f16;
+      border-right: 1px solid var(--border);
+      padding: 12px 6px 12px 0;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--text-dim);
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .gutter-line {
+      height: 21px;
+      padding-right: 6px;
+      position: relative;
+    }
+    .gutter-line.active-pc {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .gutter-line.has-error {
+      background: rgba(248, 113, 113, 0.16);
+      color: var(--red);
+    }
+
+    .code-surface {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .code-highlight, .code-input {
+      position: absolute;
+      inset: 0;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 21px;
+      white-space: pre;
+      tab-size: 2;
+      overflow: auto;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      letter-spacing: 0;
+      word-spacing: 0;
+    }
+
+    .code-highlight {
+      pointer-events: none;
+      color: var(--text-main);
+    }
+
+    .code-input {
+      color: transparent;
+      caret-color: var(--accent);
+      resize: none;
+    }
+
+    .code-input::selection {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Syntax highlight tokens */
+    .tk-comment { color: #5b6b84; font-style: italic; }
+    .tk-label { color: #fbbf24; font-weight: 700; }
+    .tk-opcode { color: #38bdf8; font-weight: 600; }
+    .tk-op-err { color: #f87171; text-decoration: wavy underline #f87171; }
+    .tk-string { color: #a7f3d0; }
+    .tk-number { color: #c084fc; }
+    .tk-oper { color: #34d399; font-weight: 600; }
+    .tk-ref { color: #e2e8f0; }
+    .tk-pc-bg { background: rgba(56, 189, 248, 0.12); display: inline-block; width: 100%; }
+
+    /* Barra de diagnósticos */
+    .diagnostics-bar {
+      min-height: 30px;
+      max-height: 92px;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .diag-ok { color: var(--green); }
+    .diag-err { color: var(--red); cursor: pointer; }
+    .diag-err:hover { text-decoration: underline; }
+
+    /* ===== Painel Direito (Simulador / Inspetor) ===== */
+    .right-pane {
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .tabs {
+      display: flex;
+      height: 36px;
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      justify-content: center;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .tab-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .tab-panel.active { display: flex; }
+
+    /* Display do Jogo */
+    .vm-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: #0e131b;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--text-dim);
+    }
+    .status-dot.running { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-dot.waiting { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .status-dot.halted { background: var(--red); }
+
+    .display-screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e4e9f2;
+      background: radial-gradient(circle at top, #121824 0%, #0b0e14 100%);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .display-placeholder {
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .choices-area {
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .choices-area:empty { display: none; }
+
+    .choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 9px 12px;
+      background: #141c2a;
+      border: 1px solid #2b3850;
+      color: var(--text-main);
+      font-size: 13px;
+      white-space: normal;
+    }
+    .choice-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .choice-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+      margin-right: 6px;
+    }
+
+    .input-area {
+      display: none;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      flex-shrink: 0;
+    }
+    .input-area.active { display: flex; }
+    .input-area input {
+      flex: 1;
+      background: #0b0e14;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+    }
+    .input-area input:focus { border-color: var(--accent); }
+
+    /* Inspetor da VM */
+    .inspector-grid {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .insp-card {
+      background: #0e131b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .insp-card-title {
+      padding: 6px 10px;
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .insp-card-body {
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .reg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .reg-box {
+      background: #0e131b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+    }
+    .reg-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+    .reg-val { font-size: 14px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(37, 46, 64, 0.7);
+    }
+    .kv-row:last-child { border-bottom: 0; }
+    .kv-key { color: var(--amber); }
+    .kv-val { color: var(--text-main); word-break: break-all; text-align: right; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a2333;
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Popup de Autocomplete BSS (prt / opt) */
+    .bss-suggest {
+      position: absolute;
+      z-index: 50;
+      min-width: 280px;
+      max-width: 440px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #141a26;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      padding: 4px;
+      font-family: var(--font-mono);
+    }
+    .bss-suggest.open { display: block; }
+    .bss-suggest-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+    .bss-suggest-item.active,
+    .bss-suggest-item:hover {
+      background: var(--accent-soft);
+      color: #fff;
+    }
+    .bss-suggest-idx {
+      color: var(--purple);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .bss-suggest-text {
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bss-suggest-item.active .bss-suggest-text,
+    .bss-suggest-item:hover .bss-suggest-text {
+      color: #d7deea;
+    }
+
+    /* ===== Modal de Índice do Catálogo (JSON) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: #0b0e14;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea {
+      min-height: 76px;
+      resize: vertical;
+      font-family: var(--font-sans);
+      line-height: 1.45;
+    }
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+    .input-with-btn input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .json-preview-box {
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--green);
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-panel-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 0px 1fr 340px;
+      }
+      .workspace.sidebar-open-mobile {
+        grid-template-columns: 240px 1fr 320px;
+      }
+    }
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="brand">
+        <button id="btnToggleSidebar" class="btn-icon" title="Mostrar/Ocultar barra lateral">☰</button>
+        <span class="brand-title">Arkhave Studio</span>
+        <span id="prgBadge" class="prg-pill">Sem Título</span>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnRun" class="btn-primary" title="Executar história (Ctrl+Enter)">▶ Executar</button>
+        <button id="btnStep" class="btn-accent" title="Executar uma instrução">>> Passo</button>
+        <button id="btnStop" class="btn-danger" title="Pausar/Parar execução">■ Parar</button>
+        <button id="btnReset" title="Reiniciar VM e limpar tela">↺ Reiniciar</button>
+
+        <div class="toolbar-sep"></div>
+
+        <button id="btnCopy" title="Copiar código para a área de transferência">Copiar</button>
+        <button id="btnExport" title="Baixar arquivo .arkhave">Exportar .arkhave</button>
+        <label class="btn-label" title="Abrir arquivo .arkhave ou .txt">
+          Carregar
+          <input id="fileInput" type="file" accept=".arkhave,.txt" style="display:none" />
+        </label>
+        <button id="btnClearSave" title="Apagar save (efdk) do localStorage deste prg">Limpar Save</button>
+        <div class="toolbar-sep"></div>
+        <button id="btnOpenCatalogModal" class="btn-accent" title="Criar índice JSON para listagem no catálogo">Índice Catálogo</button>
+      </div>
+    </header>
+
+    <!-- Área Principal em 3 Painéis -->
+    <main id="workspace" class="workspace">
+      <!-- Esquerda: Mapa de Seções + Referência de Opcodes -->
+      <aside class="sidebar">
+        <div class="sidebar-section labels-box">
+          <div class="panel-header">
+            <span>Mapa de Seções</span>
+            <span id="labelCount">0</span>
+          </div>
+          <div id="labelsList" class="scroll-area"></div>
+        </div>
+
+        <div class="sidebar-section opcodes-box">
+          <div class="panel-header">
+            <span>Opcodes ArkVM</span>
+            <span style="font-size:10px;color:var(--text-dim)">clique p/ inserir</span>
+          </div>
+          <div id="opcodesList" class="scroll-area"></div>
+        </div>
+      </aside>
+
+      <!-- Centro: Editor de Código -->
+      <section class="editor-pane">
+        <div class="panel-header">
+          <span>Editor de Código</span>
+          <span id="cursorInfo" style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">Ln 1, Col 1</span>
+        </div>
+
+        <div class="editor-wrapper">
+          <div id="gutter" class="gutter"></div>
+          <div class="code-surface">
+            <pre id="codeHighlight" class="code-highlight" aria-hidden="true"></pre>
+            <textarea id="codeInput" class="code-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <div id="bssSuggest" class="bss-suggest" role="listbox" aria-label="Sugestões BSS"></div>
+          </div>
+        </div>
+
+        <div id="diagnosticsBar" class="diagnostics-bar">
+          <span class="diag-ok">✓ Pronto.</span>
+        </div>
+      </section>
+
+      <!-- Direita: Simulador / Inspetor da VM -->
+      <section class="right-pane">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="displayTab">Tela (Display)</button>
+          <button class="tab-btn" data-tab="inspectorTab">Inspetor da VM</button>
+        </div>
+
+        <!-- Aba Tela -->
+        <div id="displayTab" class="tab-panel active">
+          <div class="vm-status-strip">
+            <span><span id="statusDot" class="status-dot"></span><span id="statusText">Parado</span></span>
+            <span id="pcBadge">PC: 0</span>
+          </div>
+
+          <div id="displayScreen" class="display-screen">
+            <span class="display-placeholder">Clique em "Executar" para rodar a história interativa.</span>
+          </div>
+
+          <div id="choicesArea" class="choices-area"></div>
+
+          <form id="inputArea" class="input-area">
+            <input id="vmInputField" type="text" placeholder="Digite sua resposta e pressione Enter..." />
+            <button type="submit" class="btn-accent">Enviar</button>
+          </form>
+        </div>
+
+        <!-- Aba Inspetor -->
+        <div id="inspectorTab" class="tab-panel">
+          <div class="inspector-grid">
+            <div class="reg-row">
+              <div class="reg-box">
+                <div class="reg-label">PC</div>
+                <div id="inspPC" class="reg-val">0</div>
+              </div>
+              <div class="reg-box">
+                <div class="reg-label">Flag CMP</div>
+                <div id="inspCmp" class="reg-val">false</div>
+              </div>
+              <div class="reg-box">
+                <div class="reg-label">Save Disk</div>
+                <div id="inspDisk" class="reg-val" style="font-size:12px;">—</div>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-card-title"><span>Memória</span><span id="memCount">0</span></div>
+              <div id="inspMem" class="insp-card-body"><span style="color:var(--text-dim)">vazia</span></div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-card-title"><span>Stack</span><span id="stackCount">0</span></div>
+              <div id="inspStack" class="insp-card-body"><span style="color:var(--text-dim)">vazia</span></div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-card-title"><span>Call Stack</span><span id="callCount">0</span></div>
+              <div id="inspCall" class="insp-card-body"><span style="color:var(--text-dim)">vazia</span></div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-card-title"><span>BSS (Textos)</span><span id="bssCount">0</span></div>
+              <div id="inspBSS" class="insp-card-body"><span style="color:var(--text-dim)">vazia</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal: Índice do Catálogo (JSON) -->
+  <div id="catalogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="catalogModalTitle" class="modal-title">Índice para Listagem no Catálogo (JSON)</span>
+        <button id="btnCloseCatalogModal" type="button" class="btn-icon" title="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="catId">id (UUID)</label>
+            <div class="input-with-btn">
+              <input id="catId" type="text" placeholder="ex.: 47f46657-4ca0-4a4f-860f-2c4c67929fec" />
+              <button id="btnGenUuid" type="button" title="Gerar novo UUID">Gerar ID</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="catTitle">title</label>
+            <input id="catTitle" type="text" placeholder="ex.: Frostpunk" />
+          </div>
+
+          <div class="form-group">
+            <label for="catRelease">release</label>
+            <input id="catRelease" type="text" placeholder="ex.: 25/04/2026" />
+          </div>
+
+          <div class="form-group">
+            <label for="catType">type</label>
+            <input id="catType" type="text" placeholder="ex.: Suspense" />
+          </div>
+
+          <div class="form-group">
+            <label for="catAuthor">author</label>
+            <input id="catAuthor" type="text" placeholder="ex.: Estenio Garcia" />
+          </div>
+
+          <div class="form-group full">
+            <label for="catSinopse">sinopse</label>
+            <textarea id="catSinopse" placeholder="Escreva a sinopse da história..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="catURLImage">URLImage</label>
+            <input id="catURLImage" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pré-visualização JSON</label>
+          <pre id="catJsonPreview" class="json-preview-box"></pre>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnCopyCatalogJson" type="button" class="btn-primary">Copiar JSON</button>
+        <button id="btnDownloadCatalogJson" type="button" class="btn-accent">Baixar .json</button>
+        <button id="btnCloseCatalogModalFooter" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ESPECIFICAÇÃO E REFERÊNCIA DE OPCODES ARKVM
+       ===================================================================== */
+    const OPCODE_GROUPS = [
+      {
+        title: "Controle de Fluxo",
+        items: [
+          { op: "prg", args: "<id>", sample: "prg minha_historia", desc: "Define nome do programa" },
+          { op: "jmp", args: "<id>", sample: "jmp inicio", desc: "Salta para uma label" },
+          { op: "call", args: "<id>", sample: "call subrotina", desc: "Salva PC+1 e salta" },
+          { op: "ret", args: "", sample: "ret", desc: "Retorna para o call" },
+          { op: "jpt", args: "<1|0> <id>", sample: "jpt 1 destino", desc: "Salta conforme cmp" },
+          { op: "halt", args: "", sample: "halt", desc: "Finaliza a execução" }
+        ]
+      },
+      {
+        title: "Texto / BSS / Display",
+        items: [
+          { op: "def", args: "\"<texto>\"", sample: "def \"Novo texto aqui\"", desc: "Salva texto entre aspas na BSS" },
+          { op: "prt", args: "<idx>", sample: "prt 0", desc: "Exibe texto da BSS" },
+          { op: "prm", args: "<ref>", sample: "prm nome", desc: "Exibe valor da memória" },
+          { op: "prs", args: "", sample: "prs", desc: "Exibe topo da stack" },
+          { op: "bkl", args: "<idx>", sample: "bkl 2", desc: "Adiciona quebras de linha" },
+          { op: "clr", args: "", sample: "clr", desc: "Limpa o display" }
+        ]
+      },
+      {
+        title: "Memória & Stack",
+        items: [
+          { op: "set", args: "<ref> <data|\"txt\">", sample: "set ouro 10", desc: "Define valor/texto na memória" },
+          { op: "del", args: "<ref>", sample: "del ouro", desc: "Remove da memória" },
+          { op: "load", args: "<ref>", sample: "load ouro", desc: "Carrega memória -> stack" },
+          { op: "push", args: "<data|\"txt\">", sample: "push 5", desc: "Empilha valor/texto na stack" },
+          { op: "str", args: "<ref>", sample: "str nome", desc: "Pop stack -> memória" },
+          { op: "pop", args: "<sidx>", sample: "pop 1", desc: "Remove N itens da stack" }
+        ]
+      },
+      {
+        title: "Aritmética & Lógica",
+        items: [
+          { op: "add", args: "", sample: "add", desc: "Soma 2 últimos da stack" },
+          { op: "sub", args: "", sample: "sub", desc: "Subtrai 2 últimos" },
+          { op: "mul", args: "", sample: "mul", desc: "Multiplica 2 últimos" },
+          { op: "div", args: "", sample: "div", desc: "Divide 2 últimos" },
+          { op: "cmp", args: "<oper>", sample: "cmp eq", desc: "eq|neq|lt|lteq|gt|gteq" }
+        ]
+      },
+      {
+        title: "Disco (localStorage)",
+        items: [
+          { op: "efdk", args: "", sample: "efdk", desc: "Salva memória no disco" },
+          { op: "lfdk", args: "", sample: "lfdk", desc: "Carrega memória do disco" },
+          { op: "hfdk", args: "", sample: "hfdk", desc: "Verifica se existe save" },
+          { op: "dfdk", args: "", sample: "dfdk", desc: "Deleta save do disco" }
+        ]
+      },
+      {
+        title: "Interação (I/O)",
+        items: [
+          { op: "opt", args: "<idx> <id>", sample: "opt 0 cena_a", desc: "Cria opção clicável" },
+          { op: "inp", args: "", sample: "inp", desc: "Recebe input -> stack" },
+          { op: "ask", args: "", sample: "ask", desc: "Pausa p/ escolha/input" },
+          { op: "wait", args: "<ms>", sample: "wait 600", desc: "Aguarda tempo em ms" }
+        ]
+      }
+    ];
+
+    const VALID_OPCODES = new Set(
+      OPCODE_GROUPS.flatMap(g => g.items.map(i => i.op))
+    );
+    const VALID_OPERS = new Set(["eq", "lteq", "gteq", "lt", "gt", "neq"]);
+
+    const EDITOR_STORAGE_KEY = "arkvm_studio_code_draft_v1";
+
+    /* =====================================================================
+       HISTÓRIA DE EXEMPLO (PORTUGUÊS)
+       ===================================================================== */
+    const SAMPLE_STORY = `# ==========================================================
+# ArkVM Studio — História de Exemplo
+# Projeto: Arkhave | Autor: Estenio Garcia
+# ==========================================================
+
+prg taverna_das_cinzas
+
+# Área de textos (BSS) — índices sequenciais a partir de 0
+# Todas as áreas de texto devem estar entre aspas duplas ""
+def "=== A TAVERNA DAS CINZAS ==="
+def "A chuva açoita a porta de madeira enquanto você entra no salão iluminado por velas."
+def "O taverneiro limpa uma caneca e pergunta: \"Qual é o seu nome, viajante?\""
+def "Bem-vindo(a), "
+def "! Hoje o destino tem um preço em moedas de prata."
+def "Você possui moedas: "
+def "O que deseja fazer?"
+def "Pagar 5 moedas por um quarto quente (seguro)"
+def "Desafiar o estranho encapuzado nos dados"
+def "Você paga 5 moedas ao taverneiro e descansa em segurança. Seu progresso foi salvo!"
+def "Você não tem moedas suficientes para o quarto..."
+def "O estranho joga os dados: você vence e ganha 10 moedas!"
+def "Fim da demo. Obrigado por jogar!"
+def "Jogar novamente"
+
+[inicio]
+clr
+set moedas 10
+set titulo "Viajante"
+prt 0
+bkl 2
+prt 1
+bkl 2
+prt 2
+bkl 1
+inp
+str nome
+
+[saudacao]
+clr
+prt 3
+prm nome
+prt 4
+bkl 2
+prt 5
+prm moedas
+bkl 2
+prt 6
+bkl 2
+opt 7 quarto
+opt 8 dados
+ask
+
+[quarto]
+clr
+load moedas
+push 5
+cmp gteq
+jpt 1 pagar_quarto
+prt 10
+bkl 2
+jmp final
+
+[pagar_quarto]
+load moedas
+push 5
+sub
+str moedas
+efdk
+prt 9
+bkl 2
+prt 5
+prm moedas
+bkl 2
+jmp final
+
+[dados]
+clr
+load moedas
+push 10
+add
+str moedas
+prt 11
+bkl 2
+prt 5
+prm moedas
+bkl 2
+jmp final
+
+[final]
+prt 12
+bkl 2
+opt 13 inicio
+ask
+halt
+`;
+
+    /* =====================================================================
+       REFERÊNCIAS DOM
+       ===================================================================== */
+    const elWorkspace = document.getElementById("workspace");
+    const elCodeInput = document.getElementById("codeInput");
+    const elCodeHighlight = document.getElementById("codeHighlight");
+    const elGutter = document.getElementById("gutter");
+    const elLabelsList = document.getElementById("labelsList");
+    const elLabelCount = document.getElementById("labelCount");
+    const elOpcodesList = document.getElementById("opcodesList");
+    const elDiagnosticsBar = document.getElementById("diagnosticsBar");
+    const elCursorInfo = document.getElementById("cursorInfo");
+    const elPrgBadge = document.getElementById("prgBadge");
+    const elBssSuggest = document.getElementById("bssSuggest");
+
+    const elDisplayScreen = document.getElementById("displayScreen");
+    const elChoicesArea = document.getElementById("choicesArea");
+    const elInputArea = document.getElementById("inputArea");
+    const elVmInputField = document.getElementById("vmInputField");
+    const elStatusDot = document.getElementById("statusDot");
+    const elStatusText = document.getElementById("statusText");
+    const elPcBadge = document.getElementById("pcBadge");
+
+    const elInspPC = document.getElementById("inspPC");
+    const elInspCmp = document.getElementById("inspCmp");
+    const elInspDisk = document.getElementById("inspDisk");
+    const elInspMem = document.getElementById("inspMem");
+    const elMemCount = document.getElementById("memCount");
+    const elInspStack = document.getElementById("inspStack");
+    const elStackCount = document.getElementById("stackCount");
+    const elInspCall = document.getElementById("inspCall");
+    const elCallCount = document.getElementById("callCount");
+    const elInspBSS = document.getElementById("inspBSS");
+    const elBssCount = document.getElementById("bssCount");
+
+    const elToast = document.getElementById("toast");
+
+    /* =====================================================================
+       UTILITÁRIOS
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function parseScalar(raw) {
+      if (raw === undefined || raw === null) return "";
+      const s = String(raw).trim();
+      if (s !== "" && /^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+      return s;
+    }
+
+    /* =====================================================================
+       PARSER E VALIDADOR EM TEMPO REAL
+       ===================================================================== */
+    function stripInlineComment(line) {
+      let inStr = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === "\\" && inStr) {
+          i++;
+          continue;
+        }
+        if (ch === '"') {
+          inStr = !inStr;
+        } else if (ch === "#" && !inStr) {
+          return { code: line.slice(0, i), comment: line.slice(i) };
+        }
+      }
+      return { code: line, comment: "" };
+    }
+
+    function tokenizeArgs(argStr) {
+      const tokens = [];
+      let i = 0;
+      let unclosedString = false;
+
+      while (i < argStr.length) {
+        while (i < argStr.length && /\s/.test(argStr[i])) i++;
+        if (i >= argStr.length) break;
+
+        if (argStr[i] === '"') {
+          i++; // pula aspa de abertura
+          let val = "";
+          let closed = false;
+          while (i < argStr.length) {
+            const ch = argStr[i];
+            if (ch === "\\" && i + 1 < argStr.length) {
+              const next = argStr[i + 1];
+              if (next === "n") val += "\n";
+              else if (next === "t") val += "\t";
+              else if (next === '"') val += '"';
+              else if (next === "\\") val += "\\";
+              else val += next;
+              i += 2;
+              continue;
+            }
+            if (ch === '"') {
+              closed = true;
+              i++;
+              break;
+            }
+            val += ch;
+            i++;
+          }
+          if (!closed) unclosedString = true;
+          tokens.push({ type: "string", value: val, closed });
+        } else {
+          let start = i;
+          while (i < argStr.length && !/\s/.test(argStr[i])) i++;
+          tokens.push({ type: "raw", value: argStr.slice(start, i) });
+        }
+      }
+
+      return { tokens, unclosedString };
+    }
+
+    function parseProgram(source) {
+      const lines = source.split("\n");
+      const instructions = [];
+      const labels = new Map();
+      const labelList = [];
+      const errors = [];
+      const errorLines = new Set();
+      let prgName = "sem_nome";
+
+      lines.forEach((rawLine, i) => {
+        const lineNo = i + 1;
+        const { code } = stripInlineComment(rawLine);
+        const withoutComment = code.trim();
+        if (!withoutComment) return;
+
+        // Label [id]
+        const labelMatch = withoutComment.match(/^\[([a-zA-Z0-9_.-]+)\]$/);
+        if (labelMatch) {
+          const name = labelMatch[1];
+          if (labels.has(name)) {
+            errors.push({ line: lineNo, msg: `Label duplicada: [${name}]` });
+            errorLines.add(lineNo);
+          } else {
+            labels.set(name, instructions.length);
+            labelList.push({ name, line: lineNo });
+          }
+          return;
+        }
+
+        // Opcode + argumentos
+        const firstSpace = withoutComment.search(/\s/);
+        const op = (firstSpace >= 0 ? withoutComment.slice(0, firstSpace) : withoutComment).toLowerCase();
+        const argStr = firstSpace >= 0 ? withoutComment.slice(firstSpace + 1).trim() : "";
+        const { tokens, unclosedString } = tokenizeArgs(argStr);
+        const args = tokens.map(t => t.value);
+
+        if (!VALID_OPCODES.has(op)) {
+          errors.push({ line: lineNo, msg: `Opcode desconhecido: "${op}"` });
+          errorLines.add(lineNo);
+          return;
+        }
+
+        if (unclosedString) {
+          errors.push({ line: lineNo, msg: `String não fechada: falta aspa dupla (")` });
+          errorLines.add(lineNo);
+        }
+
+        if (op === "def") {
+          if (tokens.length === 0 || tokens[0].type !== "string") {
+            errors.push({ line: lineNo, msg: `O opcode "def" exige o texto entre aspas duplas ""` });
+            errorLines.add(lineNo);
+          }
+        }
+
+        if (op === "prg" && args[0]) {
+          prgName = args[0];
+        }
+
+        if (op === "cmp" && (!args[0] || !VALID_OPERS.has(args[0].toLowerCase()))) {
+          errors.push({ line: lineNo, msg: `Operador inválido em cmp: "${args[0] || ""}"` });
+          errorLines.add(lineNo);
+        }
+
+        instructions.push({ op, args, tokens, argStr, line: lineNo });
+      });
+
+      // Valida referências de labels em jmp, call, jpt, opt
+      for (const ins of instructions) {
+        if ((ins.op === "jmp" || ins.op === "call") && ins.args[0]) {
+          if (!labels.has(ins.args[0])) {
+            errors.push({ line: ins.line, msg: `Label inexistente em ${ins.op}: [${ins.args[0]}]` });
+            errorLines.add(ins.line);
+          }
+        }
+        if ((ins.op === "jpt" || ins.op === "opt") && ins.args[1]) {
+          if (!labels.has(ins.args[1])) {
+            errors.push({ line: ins.line, msg: `Label inexistente em ${ins.op}: [${ins.args[1]}]` });
+            errorLines.add(ins.line);
+          }
+        }
+      }
+
+      return { instructions, labels, labelList, errors, errorLines, prgName };
+    }
+
+    /* =====================================================================
+       RENDERIZAÇÃO DO EDITOR (HIGHLIGHT + GUTTER + SIDEBAR)
+       ===================================================================== */
+    let currentParsed = parseProgram("");
+    let activePCLine = null;
+
+    function highlightArgs(rawRest) {
+      let out = "";
+      let i = 0;
+      while (i < rawRest.length) {
+        const ch = rawRest[i];
+        if (ch === '"') {
+          let end = i + 1;
+          while (end < rawRest.length) {
+            if (rawRest[end] === "\\" && end + 1 < rawRest.length) {
+              end += 2;
+              continue;
+            }
+            if (rawRest[end] === '"') {
+              end++;
+              break;
+            }
+            end++;
+          }
+          const strToken = rawRest.slice(i, end);
+          out += `<span class="tk-string">${escapeHtml(strToken)}</span>`;
+          i = end;
+        } else {
+          let end = i;
+          while (end < rawRest.length && rawRest[end] !== '"') end++;
+          const chunk = escapeHtml(rawRest.slice(i, end))
+            .replace(/\b(eq|lteq|gteq|lt|gt|neq)\b/g, '<span class="tk-oper">$1</span>')
+            .replace(/\b(-?\d+(\.\d+)?)\b/g, '<span class="tk-number">$1</span>');
+          out += chunk;
+          i = end;
+        }
+      }
+      return out;
+    }
+
+    function highlightLine(rawLine, lineNo, isPC) {
+      const { code: codePart, comment: commentPart } = stripInlineComment(rawLine);
+
+      let out = "";
+      const trimmed = codePart.trim();
+      const leading = codePart.match(/^\s*/)[0];
+
+      if (trimmed) {
+        if (/^\[[a-zA-Z0-9_.-]+\]$/.test(trimmed)) {
+          out = escapeHtml(leading) + `<span class="tk-label">${escapeHtml(trimmed)}</span>`;
+        } else {
+          const sp = trimmed.search(/\s/);
+          const op = sp >= 0 ? trimmed.slice(0, sp) : trimmed;
+          const rest = sp >= 0 ? trimmed.slice(sp) : "";
+          const opClass = VALID_OPCODES.has(op.toLowerCase()) ? "tk-opcode" : "tk-op-err";
+          out = escapeHtml(leading) + `<span class="${opClass}">${escapeHtml(op)}</span>` + highlightArgs(rest);
+        }
+      } else {
+        out = escapeHtml(codePart);
+      }
+
+      if (commentPart) {
+        out += `<span class="tk-comment">${escapeHtml(commentPart)}</span>`;
+      }
+
+      if (isPC) {
+        return `<span class="tk-pc-bg">${out || " "}</span>`;
+      }
+      return out || " ";
+    }
+
+    function updateEditorUI() {
+      const src = elCodeInput.value;
+      currentParsed = parseProgram(src);
+
+      elPrgBadge.textContent = `${currentParsed.prgName}`;
+
+      // Highlight
+      const lines = src.split("\n");
+      const htmlLines = lines.map((line, i) => highlightLine(line, i + 1, activePCLine === i + 1));
+      elCodeHighlight.innerHTML = htmlLines.join("\n") + "\n";
+
+      // Gutter
+      elGutter.innerHTML = lines.map((_, i) => {
+        const ln = i + 1;
+        const cls = ["gutter-line"];
+        if (activePCLine === ln) cls.push("active-pc");
+        if (currentParsed.errorLines.has(ln)) cls.push("has-error");
+        return `<div class="${cls.join(" ")}">${ln}</div>`;
+      }).join("");
+
+      // Labels sidebar
+      elLabelCount.textContent = currentParsed.labelList.length;
+      if (currentParsed.labelList.length === 0) {
+        elLabelsList.innerHTML = `<div style="font-size:11.5px;color:var(--text-dim);padding:6px;">Nenhuma label [id] encontrada.</div>`;
+      } else {
+        elLabelsList.innerHTML = currentParsed.labelList.map(l => `
+          <div class="label-item" data-line="${l.line}">
+            <span>[${escapeHtml(l.name)}]</span>
+            <span class="line-no">L${l.line}</span>
+          </div>
+        `).join("");
+        elLabelsList.querySelectorAll(".label-item").forEach(el => {
+          el.addEventListener("click", () => jumpToLine(Number(el.dataset.line)));
+        });
+      }
+
+      // Diagnostics
+      if (currentParsed.errors.length === 0) {
+        elDiagnosticsBar.innerHTML = `<span class="diag-ok">✓ Sem erros sintáticos — ${currentParsed.instructions.length} instruções, ${currentParsed.labelList.length} labels.</span>`;
+      } else {
+        elDiagnosticsBar.innerHTML = currentParsed.errors.map(err =>
+          `<span class="diag-err" data-line="${err.line}">✗ L${err.line}: ${escapeHtml(err.msg)}</span>`
+        ).join("");
+        elDiagnosticsBar.querySelectorAll(".diag-err").forEach(el => {
+          el.addEventListener("click", () => jumpToLine(Number(el.dataset.line)));
+        });
+      }
+
+      // Auto-save do rascunho
+      try {
+        localStorage.setItem(EDITOR_STORAGE_KEY, src);
+      } catch (e) {}
+
+      syncScroll();
+    }
+
+    function syncScroll() {
+      elCodeHighlight.scrollTop = elCodeInput.scrollTop;
+      elCodeHighlight.scrollLeft = elCodeInput.scrollLeft;
+      elGutter.scrollTop = elCodeInput.scrollTop;
+    }
+
+    function updateCursorInfo() {
+      const pos = elCodeInput.selectionStart || 0;
+      const before = elCodeInput.value.slice(0, pos).split("\n");
+      elCursorInfo.textContent = `Ln ${before.length}, Col ${before[before.length - 1].length + 1}`;
+    }
+
+    function jumpToLine(lineNo) {
+      const lines = elCodeInput.value.split("\n");
+      const target = Math.max(1, Math.min(lineNo, lines.length));
+      let idx = 0;
+      for (let i = 0; i < target - 1; i++) idx += lines[i].length + 1;
+      elCodeInput.focus();
+      elCodeInput.setSelectionRange(idx, idx);
+      elCodeInput.scrollTop = Math.max(0, (target - 5) * 21);
+      syncScroll();
+      updateCursorInfo();
+    }
+
+    function insertAtCursor(text) {
+      const start = elCodeInput.selectionStart || 0;
+      const end = elCodeInput.selectionEnd || 0;
+      const val = elCodeInput.value;
+      const prefix = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+      const insert = prefix + text + "\n";
+      elCodeInput.value = val.slice(0, start) + insert + val.slice(end);
+      const newPos = start + insert.length;
+      elCodeInput.focus();
+      elCodeInput.setSelectionRange(newPos, newPos);
+      updateEditorUI();
+      updateCursorInfo();
+    }
+
+    function renderOpcodesSidebar() {
+      elOpcodesList.innerHTML = OPCODE_GROUPS.map(group => `
+        <div class="op-group-title">${group.title}</div>
+        ${group.items.map(it => `
+          <div class="op-item" data-sample="${escapeHtml(it.sample)}">
+            <div>
+              <div class="op-sig">${it.op} <span>${escapeHtml(it.args)}</span></div>
+              <div class="op-desc">${escapeHtml(it.desc)}</div>
+            </div>
+            <button type="button" class="op-insert">+</button>
+          </div>
+        `).join("")}
+      `).join("");
+
+      elOpcodesList.querySelectorAll(".op-item").forEach(el => {
+        el.addEventListener("click", () => insertAtCursor(el.dataset.sample));
+      });
+    }
+
+    /* =====================================================================
+       AUTOCOMPLETE BSS (prt / opt) E LABELS (jmp / call / jpt / opt)
+       ===================================================================== */
+    const bssSuggestState = {
+      open: false,
+      mode: "bss", // "bss" | "label"
+      items: [],
+      selectedIndex: 0,
+      replaceStart: 0,
+      replaceEnd: 0
+    };
+
+    function getParsedBssEntries() {
+      const entries = [];
+      for (const ins of currentParsed.instructions) {
+        if (ins.op === "def") {
+          const text = (ins.tokens.length > 0 && ins.tokens[0].type === "string")
+            ? ins.tokens[0].value
+            : ins.argStr;
+          entries.push({ idx: entries.length, text });
+        }
+      }
+      return entries;
+    }
+
+    function hideBssSuggest() {
+      bssSuggestState.open = false;
+      bssSuggestState.items = [];
+      bssSuggestState.selectedIndex = 0;
+      elBssSuggest.classList.remove("open");
+      elBssSuggest.innerHTML = "";
+    }
+
+    function renderBssSuggest() {
+      if (!bssSuggestState.open || bssSuggestState.items.length === 0) {
+        hideBssSuggest();
+        return;
+      }
+
+      if (bssSuggestState.mode === "label") {
+        elBssSuggest.innerHTML = bssSuggestState.items.map((item, i) => `
+          <div class="bss-suggest-item ${i === bssSuggestState.selectedIndex ? "active" : ""}" data-pos="${i}" role="option">
+            <span class="bss-suggest-idx" style="color:var(--amber)">[${escapeHtml(item.name)}]</span>
+            <span class="bss-suggest-text">L${item.line}</span>
+          </div>
+        `).join("");
+      } else {
+        elBssSuggest.innerHTML = bssSuggestState.items.map((item, i) => `
+          <div class="bss-suggest-item ${i === bssSuggestState.selectedIndex ? "active" : ""}" data-pos="${i}" role="option">
+            <span class="bss-suggest-idx">${item.idx}</span>
+            <span class="bss-suggest-text">${escapeHtml(item.text)}</span>
+          </div>
+        `).join("");
+      }
+
+      elBssSuggest.querySelectorAll(".bss-suggest-item").forEach(el => {
+        el.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          applyBssSuggest(Number(el.dataset.pos));
+        });
+      });
+
+      const activeEl = elBssSuggest.querySelector(".bss-suggest-item.active");
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    }
+
+    function applyBssSuggest(pos) {
+      const item = bssSuggestState.items[pos];
+      if (!item) return;
+      const val = elCodeInput.value;
+      const replacement = bssSuggestState.mode === "label" ? item.name : String(item.idx);
+      elCodeInput.value = val.slice(0, bssSuggestState.replaceStart) + replacement + val.slice(bssSuggestState.replaceEnd);
+      const nextCursor = bssSuggestState.replaceStart + replacement.length;
+      elCodeInput.focus();
+      elCodeInput.setSelectionRange(nextCursor, nextCursor);
+      hideBssSuggest();
+      updateEditorUI();
+      updateCursorInfo();
+    }
+
+    function updateBssSuggest() {
+      const pos = elCodeInput.selectionStart || 0;
+      const val = elCodeInput.value;
+      const lineStart = val.lastIndexOf("\n", pos - 1) + 1;
+      const beforeCursor = val.slice(lineStart, pos);
+
+      // 1) Sugestão de LABELS: jmp <id>, call <id>, jpt <1|0> <id>, opt <idx> <id>
+      const labelMatch =
+        beforeCursor.match(/^\s*(?:jmp|call)\s+([^\s#]*)$/i) ||
+        beforeCursor.match(/^\s*(?:jpt|opt)\s+\S+\s+([^\s#]*)$/i);
+
+      if (labelMatch) {
+        const query = labelMatch[1] || "";
+        const qLower = query.toLowerCase();
+        const filtered = query
+          ? currentParsed.labelList.filter(l => l.name.toLowerCase().includes(qLower))
+          : currentParsed.labelList;
+
+        if (filtered.length === 0) {
+          hideBssSuggest();
+          return;
+        }
+
+        bssSuggestState.open = true;
+        bssSuggestState.mode = "label";
+        bssSuggestState.items = filtered;
+        bssSuggestState.selectedIndex = 0;
+        bssSuggestState.replaceStart = pos - query.length;
+        bssSuggestState.replaceEnd = pos;
+
+        const lineIndex = val.slice(0, pos).split("\n").length - 1;
+        const topPx = 12 + (lineIndex + 1) * 21 - elCodeInput.scrollTop + 2;
+        const leftPx = Math.min(260, 16 + Math.max(0, beforeCursor.length - query.length) * 7.8 - elCodeInput.scrollLeft);
+        elBssSuggest.style.top = `${Math.max(8, topPx)}px`;
+        elBssSuggest.style.left = `${Math.max(12, leftPx)}px`;
+        elBssSuggest.classList.add("open");
+        renderBssSuggest();
+        return;
+      }
+
+      // 2) Sugestão de BSS: prt <idx> ou opt <idx>
+      const match = beforeCursor.match(/^\s*(prt|opt)\s+([^\s#]*)$/i);
+      if (!match) {
+        hideBssSuggest();
+        return;
+      }
+
+      const query = match[2] || "";
+      const allBss = getParsedBssEntries();
+      const qLower = query.toLowerCase();
+      const filtered = query
+        ? allBss.filter(e => String(e.idx).startsWith(query) || e.text.toLowerCase().includes(qLower))
+        : allBss;
+
+      if (filtered.length === 0) {
+        hideBssSuggest();
+        return;
+      }
+
+      bssSuggestState.open = true;
+      bssSuggestState.mode = "bss";
+      bssSuggestState.items = filtered;
+      bssSuggestState.selectedIndex = 0;
+      bssSuggestState.replaceStart = pos - query.length;
+      bssSuggestState.replaceEnd = pos;
+
+      // Posiciona logo abaixo da linha atual do cursor
+      const lineIndex = val.slice(0, pos).split("\n").length - 1;
+      const topPx = 12 + (lineIndex + 1) * 21 - elCodeInput.scrollTop + 2;
+      const leftPx = Math.min(260, 16 + Math.max(0, beforeCursor.length - query.length) * 7.8 - elCodeInput.scrollLeft);
+      elBssSuggest.style.top = `${Math.max(8, topPx)}px`;
+      elBssSuggest.style.left = `${Math.max(12, leftPx)}px`;
+      elBssSuggest.classList.add("open");
+      renderBssSuggest();
+    }
+
+    // Auto-inserção de "" ao pressionar Espaço após opcodes de texto
+    function tryAutoInsertQuotes(e) {
+      if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey) return false;
+      const start = elCodeInput.selectionStart || 0;
+      const end = elCodeInput.selectionEnd || 0;
+      if (start !== end) return false;
+
+      const val = elCodeInput.value;
+      const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+      const beforeCursor = val.slice(lineStart, start);
+      const afterCursor = val.slice(start, val.indexOf("\n", start) === -1 ? val.length : val.indexOf("\n", start));
+
+      // Não insere se já houver texto/aspas logo após o cursor
+      if (afterCursor.trim().length > 0) return false;
+
+      // Dispara em: def | push | set <ref>
+      const isTextOpcode =
+        /^\s*(def|push)$/i.test(beforeCursor) ||
+        /^\s*set\s+\S+$/i.test(beforeCursor);
+
+      if (!isTextOpcode) return false;
+
+      e.preventDefault();
+      elCodeInput.value = val.slice(0, start) + ' ""' + val.slice(end);
+      const insideQuotes = start + 2;
+      elCodeInput.setSelectionRange(insideQuotes, insideQuotes);
+      updateEditorUI();
+      updateCursorInfo();
+      return true;
+    }
+
+    /* =====================================================================
+       MÁQUINA VIRTUAL (ARKVM)
+       ===================================================================== */
+    const vm = {
+      program: null,
+      pc: 0,
+      mem: {},
+      stack: [],
+      bss: [],
+      callStack: [],
+      cmpFlag: false,
+      options: [],
+      state: "stopped", // stopped | running | waiting_choice | waiting_input | waiting_timer | halted
+      timerId: null
+    };
+
+    function clearDisplay() {
+      elDisplayScreen.innerHTML = "";
+    }
+
+    function appendDisplay(text) {
+      const ph = elDisplayScreen.querySelector(".display-placeholder");
+      if (ph) ph.remove();
+      elDisplayScreen.appendChild(document.createTextNode(String(text)));
+      elDisplayScreen.scrollTop = elDisplayScreen.scrollHeight;
+    }
+
+    function renderChoices() {
+      if (vm.options.length === 0) {
+        elChoicesArea.innerHTML = "";
+        return;
+      }
+      elChoicesArea.innerHTML = vm.options.map((o, i) => `
+        <button type="button" class="choice-btn" data-target="${escapeHtml(o.target)}">
+          <span class="choice-idx">[${i + 1}]</span>
+          <span>${escapeHtml(o.text)}</span>
+        </button>
+      `).join("");
+      elChoicesArea.querySelectorAll(".choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.target;
+          vm.options = [];
+          elChoicesArea.innerHTML = "";
+          if (vm.program && vm.program.labels.has(target)) {
+            vm.pc = vm.program.labels.get(target);
+            vm.state = "running";
+            runLoop();
+          } else {
+            showToast(`Label não encontrada: [${target}]`);
+            vm.state = "stopped";
+            updateInspectorUI();
+          }
+        });
+      });
+    }
+
+    function resetVM(keepDisplay) {
+      clearTimeout(vm.timerId);
+      vm.program = parseProgram(elCodeInput.value);
+      vm.pc = 0;
+      vm.mem = {};
+      vm.stack = [];
+      vm.bss = [];
+      vm.callStack = [];
+      vm.cmpFlag = false;
+      vm.options = [];
+      vm.state = "stopped";
+      activePCLine = null;
+      elChoicesArea.innerHTML = "";
+      elInputArea.classList.remove("active");
+      elVmInputField.value = "";
+      if (!keepDisplay) {
+        elDisplayScreen.innerHTML = `<span class="display-placeholder">Clique em "Executar" para rodar a história interativa.</span>`;
+      }
+      updateInspectorUI();
+      updateEditorUI();
+    }
+
+    function updateInspectorUI() {
+      elPcBadge.textContent = `PC: ${vm.pc}`;
+      elInspPC.textContent = vm.pc;
+      elInspCmp.textContent = String(vm.cmpFlag);
+
+      const diskKey = (vm.program && vm.program.prgName) || currentParsed.prgName || "sem_nome";
+      try {
+        elInspDisk.textContent = localStorage.getItem(diskKey) !== null ? "SIM" : "NÃO";
+      } catch (e) {
+        elInspDisk.textContent = "—";
+      }
+
+      elStatusDot.className = "status-dot";
+      if (vm.state === "running") {
+        elStatusDot.classList.add("running");
+        elStatusText.textContent = "Executando";
+      } else if (vm.state === "waiting_choice") {
+        elStatusDot.classList.add("waiting");
+        elStatusText.textContent = "Aguardando escolha";
+      } else if (vm.state === "waiting_input") {
+        elStatusDot.classList.add("waiting");
+        elStatusText.textContent = "Aguardando input";
+      } else if (vm.state === "waiting_timer") {
+        elStatusDot.classList.add("waiting");
+        elStatusText.textContent = "Aguardando timer";
+      } else if (vm.state === "halted") {
+        elStatusDot.classList.add("halted");
+        elStatusText.textContent = "Finalizado (halt)";
+      } else {
+        elStatusText.textContent = "Parado";
+      }
+
+      const memKeys = Object.keys(vm.mem);
+      elMemCount.textContent = memKeys.length;
+      elInspMem.innerHTML = memKeys.length === 0
+        ? `<span style="color:var(--text-dim)">vazia</span>`
+        : memKeys.map(k => `<div class="kv-row"><span class="kv-key">${escapeHtml(k)}</span><span class="kv-val">${escapeHtml(String(vm.mem[k]))}</span></div>`).join("");
+
+      elStackCount.textContent = vm.stack.length;
+      elInspStack.innerHTML = vm.stack.length === 0
+        ? `<span style="color:var(--text-dim)">vazia</span>`
+        : vm.stack.map((v, i) => `<div class="kv-row"><span class="kv-key">[${i}]</span><span class="kv-val">${escapeHtml(String(v))}</span></div>`).join("");
+
+      elCallCount.textContent = vm.callStack.length;
+      elInspCall.innerHTML = vm.callStack.length === 0
+        ? `<span style="color:var(--text-dim)">vazia</span>`
+        : vm.callStack.map((v, i) => `<div class="kv-row"><span class="kv-key">[${i}]</span><span class="kv-val">PC ${v}</span></div>`).join("");
+
+      elBssCount.textContent = vm.bss.length;
+      elInspBSS.innerHTML = vm.bss.length === 0
+        ? `<span style="color:var(--text-dim)">vazia</span>`
+        : vm.bss.map((v, i) => `<div class="kv-row"><span class="kv-key">[${i}]</span><span class="kv-val">${escapeHtml(String(v))}</span></div>`).join("");
+    }
+
+    function executeOne() {
+      if (!vm.program || vm.pc >= vm.program.instructions.length) {
+        vm.state = "halted";
+        activePCLine = null;
+        updateInspectorUI();
+        return false;
+      }
+
+      const ins = vm.program.instructions[vm.pc];
+      activePCLine = ins.line;
+      const args = ins.args;
+      const tokens = ins.tokens || [];
+
+      vm.pc++;
+
+      switch (ins.op) {
+        case "prg":
+          if (args[0]) vm.program.prgName = args[0];
+          break;
+
+        case "halt":
+          vm.state = "halted";
+          updateInspectorUI();
+          return false;
+
+        case "jmp":
+          if (args[0] && vm.program.labels.has(args[0])) {
+            vm.pc = vm.program.labels.get(args[0]);
+          } else {
+            showToast(`Erro L${ins.line}: label [${args[0] || ""}] não encontrada.`);
+            vm.state = "stopped";
+            return false;
+          }
+          break;
+
+        case "call":
+          if (args[0] && vm.program.labels.has(args[0])) {
+            vm.callStack.push(vm.pc);
+            vm.pc = vm.program.labels.get(args[0]);
+          } else {
+            showToast(`Erro L${ins.line}: label [${args[0] || ""}] não encontrada.`);
+            vm.state = "stopped";
+            return false;
+          }
+          break;
+
+        case "ret":
+          if (vm.callStack.length > 0) {
+            vm.pc = vm.callStack.pop();
+          } else {
+            vm.state = "halted";
+            return false;
+          }
+          break;
+
+        case "set":
+          if (args[0] !== undefined) {
+            const valTok = tokens[1];
+            vm.mem[args[0]] = valTok
+              ? (valTok.type === "string" ? valTok.value : parseScalar(valTok.value))
+              : "";
+          }
+          break;
+
+        case "def": {
+          const text = (tokens.length > 0 && tokens[0].type === "string") ? tokens[0].value : ins.argStr;
+          vm.bss.push(text);
+          break;
+        }
+
+        case "del":
+          if (args[0]) delete vm.mem[args[0]];
+          break;
+
+        case "str":
+          if (args[0] && vm.stack.length > 0) {
+            vm.mem[args[0]] = vm.stack.pop();
+          }
+          break;
+
+        case "prt": {
+          const idx = Number(args[0]);
+          if (!Number.isNaN(idx) && vm.bss[idx] !== undefined) {
+            appendDisplay(vm.bss[idx]);
+          }
+          break;
+        }
+
+        case "prm":
+          if (args[0] !== undefined && vm.mem[args[0]] !== undefined) {
+            appendDisplay(vm.mem[args[0]]);
+          }
+          break;
+
+        case "prs":
+          if (vm.stack.length > 0) {
+            appendDisplay(vm.stack[vm.stack.length - 1]);
+          }
+          break;
+
+        case "clr":
+          clearDisplay();
+          break;
+
+        case "bkl": {
+          const n = Math.max(1, Number(args[0]) || 1);
+          appendDisplay("\n".repeat(n));
+          break;
+        }
+
+        case "push": {
+          const tok = tokens[0];
+          const val = tok ? (tok.type === "string" ? tok.value : parseScalar(tok.value)) : "";
+          vm.stack.push(val);
+          break;
+        }
+
+        case "load":
+          if (args[0] !== undefined) {
+            vm.stack.push(vm.mem[args[0]] !== undefined ? vm.mem[args[0]] : 0);
+          }
+          break;
+
+        case "pop": {
+          const count = Math.max(1, Number(args[0]) || 1);
+          for (let i = 0; i < count; i++) vm.stack.pop();
+          break;
+        }
+
+        case "add":
+        case "sub":
+        case "mul":
+        case "div": {
+          const b = Number(vm.stack.pop() ?? 0);
+          const a = Number(vm.stack.pop() ?? 0);
+          if (ins.op === "add") vm.stack.push(a + b);
+          if (ins.op === "sub") vm.stack.push(a - b);
+          if (ins.op === "mul") vm.stack.push(a * b);
+          if (ins.op === "div") vm.stack.push(b === 0 ? 0 : a / b);
+          break;
+        }
+
+        case "cmp": {
+          const oper = (args[0] || "").toLowerCase();
+          const b = vm.stack.length > 0 ? vm.stack[vm.stack.length - 1] : 0;
+          const a = vm.stack.length > 1 ? vm.stack[vm.stack.length - 2] : 0;
+          if (oper === "eq") vm.cmpFlag = a == b;
+          else if (oper === "neq") vm.cmpFlag = a != b;
+          else if (oper === "lt") vm.cmpFlag = Number(a) < Number(b);
+          else if (oper === "lteq") vm.cmpFlag = Number(a) <= Number(b);
+          else if (oper === "gt") vm.cmpFlag = Number(a) > Number(b);
+          else if (oper === "gteq") vm.cmpFlag = Number(a) >= Number(b);
+          break;
+        }
+
+        case "jpt": {
+          const expected = args[0] === "1" || args[0] === "true";
+          const target = args[1];
+          if (vm.cmpFlag === expected && target && vm.program.labels.has(target)) {
+            vm.pc = vm.program.labels.get(target);
+          }
+          break;
+        }
+
+        case "efdk":
+          try {
+            localStorage.setItem(vm.program.prgName || "sem_nome", JSON.stringify(vm.mem));
+          } catch (e) {}
+          break;
+
+        case "lfdk":
+          try {
+            const raw = localStorage.getItem(vm.program.prgName || "sem_nome");
+            if (raw) vm.mem = JSON.parse(raw);
+          } catch (e) {}
+          break;
+
+        case "hfdk":
+          try {
+            vm.cmpFlag = localStorage.getItem(vm.program.prgName || "sem_nome") !== null;
+          } catch (e) {
+            vm.cmpFlag = false;
+          }
+          break;
+
+        case "dfdk":
+          try {
+            localStorage.removeItem(vm.program.prgName || "sem_nome");
+          } catch (e) {}
+          break;
+
+        case "opt": {
+          const idx = Number(args[0]);
+          const target = args[1];
+          if (!Number.isNaN(idx) && target) {
+            vm.options.push({
+              idx,
+              text: vm.bss[idx] !== undefined ? vm.bss[idx] : `[BSS ${idx}]`,
+              target
+            });
+          }
+          break;
+        }
+
+        case "ask":
+          renderChoices();
+          vm.state = "waiting_choice";
+          updateInspectorUI();
+          return false;
+
+        case "inp":
+          vm.state = "waiting_input";
+          elInputArea.classList.add("active");
+          elVmInputField.value = "";
+          elVmInputField.focus();
+          updateInspectorUI();
+          return false;
+
+        case "wait": {
+          const ms = Math.max(0, Number(args[0]) || 0);
+          vm.state = "waiting_timer";
+          updateInspectorUI();
+          vm.timerId = setTimeout(() => {
+            if (vm.state === "waiting_timer") {
+              vm.state = "running";
+              runLoop();
+            }
+          }, ms);
+          return false;
+        }
+      }
+
+      updateInspectorUI();
+      return true;
+    }
+
+    function runLoop() {
+      let guard = 0;
+      while (vm.state === "running" && guard < 2000) {
+        const cont = executeOne();
+        if (!cont) break;
+        guard++;
+      }
+      if (guard >= 2000) {
+        vm.state = "stopped";
+        showToast("Execução pausada (limite de 2000 passos seguidos atingido).");
+      }
+      updateInspectorUI();
+      updateEditorUI();
+    }
+
+    /* =====================================================================
+       EVENTOS E CONTROLES
+       ===================================================================== */
+    document.getElementById("btnToggleSidebar").addEventListener("click", () => {
+      elWorkspace.classList.toggle("sidebar-collapsed");
+      elWorkspace.classList.toggle("sidebar-open-mobile");
+    });
+
+    document.getElementById("btnRun").addEventListener("click", () => {
+      resetVM(false);
+      vm.state = "running";
+      runLoop();
+    });
+
+    document.getElementById("btnStep").addEventListener("click", () => {
+      if (!vm.program || vm.state === "halted") {
+        resetVM(false);
+      }
+      if (vm.state === "waiting_choice" || vm.state === "waiting_input") {
+        showToast("Aguardando interação na Tela (Display).");
+        return;
+      }
+      vm.state = "stopped";
+      executeOne();
+      updateEditorUI();
+    });
+
+    document.getElementById("btnStop").addEventListener("click", () => {
+      clearTimeout(vm.timerId);
+      vm.state = "stopped";
+      updateInspectorUI();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      resetVM(false);
+      showToast("VM reiniciada.");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", () => {
+      elCodeInput.select();
+      document.execCommand("copy");
+      showToast("Código copiado!");
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const name = (currentParsed.prgName || "historia") + ".arkhave";
+      const blob = new Blob([elCodeInput.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exportado: ${name}`);
+    });
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        elCodeInput.value = String(reader.result || "");
+        updateEditorUI();
+        resetVM(false);
+        showToast(`Carregado: ${file.name}`);
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("btnClearSave").addEventListener("click", () => {
+      const key = currentParsed.prgName;
+      try {
+        localStorage.removeItem(key);
+        showToast(`Save "${key}" removido do localStorage.`);
+      } catch (e) {}
+      updateInspectorUI();
+    });
+
+    elInputArea.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (vm.state !== "waiting_input") return;
+      const val = elVmInputField.value;
+      vm.stack.push(parseScalar(val));
+      elInputArea.classList.remove("active");
+      appendDisplay(val + "\n");
+      vm.state = "running";
+      runLoop();
+    });
+
+    // Abas direita
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Editor sync & atalhos
+    elCodeInput.addEventListener("input", () => {
+      updateEditorUI();
+      updateBssSuggest();
+    });
+    elCodeInput.addEventListener("scroll", () => {
+      syncScroll();
+      if (bssSuggestState.open) hideBssSuggest();
+    });
+    elCodeInput.addEventListener("click", () => {
+      updateCursorInfo();
+      updateBssSuggest();
+    });
+    elCodeInput.addEventListener("keyup", (e) => {
+      if (["ArrowUp", "ArrowDown", "Enter", "Tab", "Escape"].includes(e.key)) return;
+      updateCursorInfo();
+      updateBssSuggest();
+    });
+    elCodeInput.addEventListener("blur", () => {
+      setTimeout(hideBssSuggest, 120);
+    });
+    elCodeInput.addEventListener("keydown", (e) => {
+      if (bssSuggestState.open) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          bssSuggestState.selectedIndex = (bssSuggestState.selectedIndex + 1) % bssSuggestState.items.length;
+          renderBssSuggest();
+          return;
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          bssSuggestState.selectedIndex = (bssSuggestState.selectedIndex - 1 + bssSuggestState.items.length) % bssSuggestState.items.length;
+          renderBssSuggest();
+          return;
+        }
+        if (e.key === "Enter" || e.key === "Tab") {
+          e.preventDefault();
+          applyBssSuggest(bssSuggestState.selectedIndex);
+          return;
+        }
+        if (e.key === "Escape") {
+          e.preventDefault();
+          hideBssSuggest();
+          return;
+        }
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnRun").click();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Delete") {
+        e.preventDefault();
+        const val = elCodeInput.value;
+        const pos = elCodeInput.selectionStart || 0;
+        const lineStart = val.lastIndexOf("\n", pos - 1) + 1;
+        const nextNewline = val.indexOf("\n", pos);
+        const lineEnd = nextNewline === -1 ? val.length : nextNewline + 1;
+
+        const newVal = nextNewline === -1 && lineStart > 0
+          ? val.slice(0, lineStart - 1)
+          : val.slice(0, lineStart) + val.slice(lineEnd);
+
+        const nextPos = Math.min(lineStart, newVal.length);
+        elCodeInput.value = newVal;
+        elCodeInput.setSelectionRange(nextPos, nextPos);
+        hideBssSuggest();
+        updateEditorUI();
+        updateCursorInfo();
+        return;
+      }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = elCodeInput.selectionStart;
+        const end = elCodeInput.selectionEnd;
+        elCodeInput.value = elCodeInput.value.slice(0, s) + "  " + elCodeInput.value.slice(end);
+        elCodeInput.setSelectionRange(s + 2, s + 2);
+        updateEditorUI();
+      }
+
+      tryAutoInsertQuotes(e);
+    });
+
+    /* =====================================================================
+       MODAL DE ÍNDICE DO CATÁLOGO (JSON)
+       ===================================================================== */
+    const elCatalogModal = document.getElementById("catalogModal");
+    const elCatId = document.getElementById("catId");
+    const elCatTitle = document.getElementById("catTitle");
+    const elCatRelease = document.getElementById("catRelease");
+    const elCatType = document.getElementById("catType");
+    const elCatAuthor = document.getElementById("catAuthor");
+    const elCatSinopse = document.getElementById("catSinopse");
+    const elCatURLImage = document.getElementById("catURLImage");
+    const elCatJsonPreview = document.getElementById("catJsonPreview");
+
+    function generateUUID() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        const v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function getCatalogJsonText() {
+      const entry = {
+        id: elCatId.value.trim(),
+        title: elCatTitle.value.trim(),
+        release: elCatRelease.value.trim(),
+        type: elCatType.value.trim(),
+        author: elCatAuthor.value.trim(),
+        sinopse: elCatSinopse.value.trim(),
+        URLImage: elCatURLImage.value.trim()
+      };
+      return JSON.stringify(entry, null, 4);
+    }
+
+    function updateCatalogPreview() {
+      elCatJsonPreview.textContent = getCatalogJsonText();
+    }
+
+    function openCatalogModal() {
+      if (!elCatId.value.trim()) {
+        elCatId.value = generateUUID();
+      }
+      if (!elCatRelease.value.trim()) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        elCatRelease.value = `${dd}/${mm}/${now.getFullYear()}`;
+      }
+      updateCatalogPreview();
+      elCatalogModal.classList.add("open");
+      elCatTitle.focus();
+    }
+
+    function closeCatalogModal() {
+      elCatalogModal.classList.remove("open");
+    }
+
+    document.getElementById("btnOpenCatalogModal").addEventListener("click", openCatalogModal);
+    document.getElementById("btnCloseCatalogModal").addEventListener("click", closeCatalogModal);
+    document.getElementById("btnCloseCatalogModalFooter").addEventListener("click", closeCatalogModal);
+
+    elCatalogModal.addEventListener("click", (e) => {
+      if (e.target === elCatalogModal) closeCatalogModal();
+    });
+
+    document.getElementById("btnGenUuid").addEventListener("click", () => {
+      elCatId.value = generateUUID();
+      updateCatalogPreview();
+    });
+
+    [elCatId, elCatTitle, elCatRelease, elCatType, elCatAuthor, elCatSinopse, elCatURLImage].forEach((field) => {
+      field.addEventListener("input", updateCatalogPreview);
+    });
+
+    document.getElementById("btnCopyCatalogJson").addEventListener("click", () => {
+      const jsonText = getCatalogJsonText();
+      const temp = document.createElement("textarea");
+      temp.value = jsonText;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("JSON do catálogo copiado!");
+    });
+
+    document.getElementById("btnDownloadCatalogJson").addEventListener("click", () => {
+      const jsonText = getCatalogJsonText();
+      const baseName = (currentParsed.prgName || "catalogo").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const fileName = `${baseName}_index.json`;
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Baixado: ${fileName}`);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && elCatalogModal.classList.contains("open")) {
+        closeCatalogModal();
+      }
+    });
+
+    /* =====================================================================
+       INICIALIZAÇÃO
+       ===================================================================== */
+    renderOpcodesSidebar();
+    const savedDraft = (() => {
+      try { return localStorage.getItem(EDITOR_STORAGE_KEY); } catch (e) { return null; }
+    })();
+    elCodeInput.value = savedDraft && savedDraft.trim() ? savedDraft : SAMPLE_STORY;
+    updateEditorUI();
+    updateCursorInfo();
+    resetVM(false);
+  </script>
+</body>
+</html>

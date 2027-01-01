@@ -1,0 +1,53 @@
+/**
+ * Copyright (c) 2026 Arkhave. Todos os direitos reservados.
+ *
+ * Este arquivo e seu conteúdo são propriedade exclusiva do projeto Arkhave.
+ * É proibida a reprodução, distribuição, modificação ou uso comercial sem
+ * autorização prévia por escrito.
+ *
+ * @file arkvm/opcodes.txt
+ * @project Arkhave
+ * @author: Estenio Garcia
+ */
+
+<id> := nome da seção
+<ref> := <nome da propriedade>
+<data> := [a-zA-Z0-9]* # Possiveis valores, pode ser texto ou números.
+<sidx> := [0-9]* # quantidade de indices da stack
+<idx> := [0-9]* # numero | índice
+<oper> := eq | lteq | gteq | lt | gt | neq
+<bool> := 1 # true | 0 # false
+
+prg <id> # permite definir o nome do programa.
+halt # finaliza tudo 
+jmp <id> # salta para id defindo.
+set <ref> <data> # permite setar valores na memória.
+def <data> # armazena todos os textos na bss (Área onde ficará todos os textos).
+del <ref> # permite remover valores na memória.
+str <ref> # armazena o ultimo dado da stack na memória. IMPORTANTE: esta operação consome o índice.
+prt <ref> # renderiza a informação armazenada na BSS.
+prm <idx> # renderiza a informação armazenada na memória.
+prs # renderiza a última informação armazenada na stack.
+clr # limpa a tela.
+add # Executa a soma dos dois últimos índices na stack. IMPORTANTE: esta operação consome os índices.
+sub # Executa a subtração dos dois últimos índices na stack. IMPORTANTE: esta operação consome os índices.
+div # Executa a divisão dos dois últimos índices na stack. IMPORTANTE: esta operação consome os índices.
+mul # Executa a multiplicação dos dois últimos índices na stack. IMPORTANTE: esta operação consome os índices.
+pop <sidx> # Remove a quantidade de índice da stack. 
+cmp <oper> # Executa uma comparação entre os dois últimos índices da stack (É um if das linguagem de programação).
+jpt <bool> <id> # Verifica se o resultado é verdadeiro ou falso, se for o esperado faz o jump para a seção desejada.
+efdk # (Execute flush to disk) salva o estava da memória atual no localstorage (a chave no localstorage é o prg).
+lfdk # (Load from disk) carrega dados do localstorage.
+hfdk # (Has from disk) Permite saber se existe dados salvos no localstorage.
+dfdk # (Delete from disk) Permite deletar dados salvos no localstorage.
+opt <idx> <id> # mostra na tela uma opção clicável com texto salvos na BSS e o <id> é destino do jump quando a opção é clicada.
+inp # permite receber um input digitado pelo usuário e armazenar na stack.
+ret # retorna para o processo anterior.
+push <data> # permite inserir dados na stack.
+load <ref> # carrega dados da memória para a stack.
+call <id> # armazena o PC + 1 atual e salta para a label informada.
+ask # faz a máquna esperar o usuário selecionar uma resposta 
+wait <idx> # faz a máquina esperar o tempo definido.
+bkl <idx> # adicionar quebra de linha no display.
+
+[<id>] # label para o jump funcionar
