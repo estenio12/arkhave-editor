@@ -71,6 +71,8 @@
       padding: 0 12px;
       gap: 10px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 100;
     }
 
     .brand {
@@ -119,7 +121,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: nowrap;
-      overflow-x: auto;
+      overflow: visible;
     }
 
     .toolbar-sep {
@@ -186,6 +188,81 @@
 
     .btn-icon {
       padding: 5px 8px;
+    }
+
+    /* Menu flutuante Arquivo */
+    .menu-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .menu-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 210px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 120;
+    }
+    .menu-panel.open { display: flex; }
+    .menu-item {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      border: 0;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      background: var(--bg-hover);
+      color: #fff;
+    }
+    .menu-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 2px;
+    }
+
+    /* Filtro no Mapa de Seções */
+    .sidebar-search-wrap {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+      flex-shrink: 0;
+    }
+    .sidebar-search-input {
+      width: 100%;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .sidebar-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Barra de controles compacta no header do editor */
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .editor-toolbar button {
+      padding: 4px 8px;
+      font-size: 11.5px;
     }
 
     /* Workspace 3 colunas */
@@ -389,6 +466,41 @@
       word-spacing: 0;
     }
 
+    .code-input::-webkit-scrollbar,
+    .code-highlight::-webkit-scrollbar,
+    .display-screen::-webkit-scrollbar,
+    .diagnostics-bar::-webkit-scrollbar,
+    .bss-suggest-list::-webkit-scrollbar,
+    .modal-body::-webkit-scrollbar{
+      width: 7px;
+      height: 7px;
+    }
+    .code-input::-webkit-scrollbar-track,
+    .code-highlight::-webkit-scrollbar-track,
+    .display-screen::-webkit-scrollbar-track,
+    .diagnostics-bar::-webkit-scrollbar-track,
+    .bss-suggest-list::-webkit-scrollbar-track,
+    .modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .code-input::-webkit-scrollbar-thumb,
+    .code-highlight::-webkit-scrollbar-thumb,
+    .display-screen::-webkit-scrollbar-thumb,
+    .diagnostics-bar::-webkit-scrollbar-thumb,
+    .bss-suggest-list::-webkit-scrollbar-thumb,
+    .modal-body::-webkit-scrollbar-thumb {
+      background: #263042;
+      border-radius: 4px;
+    }
+    .code-input::-webkit-scrollbar-thumb:hover,
+    .code-highlight::-webkit-scrollbar-thumb:hover,
+    .display-screen::-webkit-scrollbar-thumb:hover,
+    .diagnostics-bar::-webkit-scrollbar-thumb:hover,
+    .bss-suggest-list::-webkit-scrollbar-thumb:hover,
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: #34415a;
+    }
+
     .code-highlight {
       pointer-events: none;
       color: var(--text-main);
@@ -426,8 +538,22 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .diag-list {
+      display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+    .diag-cursor {
+      color: var(--text-dim);
+      font-size: 11px;
+      white-space: nowrap;
       flex-shrink: 0;
     }
     .diag-ok { color: var(--green); }
@@ -664,19 +790,44 @@
     .bss-suggest {
       position: absolute;
       z-index: 50;
-      min-width: 280px;
-      max-width: 440px;
-      max-height: 220px;
-      overflow-y: auto;
+      min-width: 300px;
+      max-width: 460px;
+      max-height: 260px;
       background: #141a26;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       display: none;
-      padding: 4px;
+      flex-direction: column;
+      overflow: hidden;
       font-family: var(--font-mono);
     }
-    .bss-suggest.open { display: block; }
+    .bss-suggest.open { display: flex; }
+    .bss-suggest-search {
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      background: #101520;
+      flex-shrink: 0;
+    }
+    .bss-suggest-search input {
+      width: 100%;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .bss-suggest-search input:focus {
+      border-color: var(--accent);
+    }
+    .bss-suggest-list {
+      overflow-y: auto;
+      padding: 4px;
+      max-height: 205px;
+    }
     .bss-suggest-item {
       display: flex;
       align-items: baseline;
@@ -858,22 +1009,19 @@
       </div>
 
       <div class="toolbar">
-        <button id="btnRun" class="btn-primary" title="Executar história (Ctrl+Enter)">▶ Executar</button>
-        <button id="btnStep" class="btn-accent" title="Executar uma instrução">>> Passo</button>
-        <button id="btnStop" class="btn-danger" title="Pausar/Parar execução">■ Parar</button>
-        <button id="btnReset" title="Reiniciar VM e limpar tela">↺ Reiniciar</button>
-
-        <div class="toolbar-sep"></div>
-
-        <button id="btnCopy" title="Copiar código para a área de transferência">Copiar</button>
-        <button id="btnExport" title="Baixar arquivo .arkhave">Exportar .arkhave</button>
-        <label class="btn-label" title="Abrir arquivo .arkhave ou .txt">
-          Carregar
-          <input id="fileInput" type="file" accept=".arkhave,.txt" style="display:none" />
-        </label>
-        <button id="btnClearSave" title="Apagar save (efdk) do localStorage deste prg">Limpar Save</button>
-        <div class="toolbar-sep"></div>
-        <button id="btnOpenCatalogModal" class="btn-accent" title="Criar índice JSON para listagem no catálogo">Índice Catálogo</button>
+        <div class="menu-dropdown">
+          <button id="btnFileMenu" type="button" title="Menu Arquivo">Arquivo ▾</button>
+          <div id="fileMenuPanel" class="menu-panel" role="menu">
+            <button id="btnCopy" type="button" class="menu-item" role="menuitem">Copiar código</button>
+            <button id="btnExport" type="button" class="menu-item" role="menuitem">Exportar</button>
+            <label class="menu-item" role="menuitem" title="Abrir arquivo .arkhave ou .txt">
+              Carregar arquivo...
+              <input id="fileInput" type="file" accept=".arkhave,.txt" style="display:none" />
+            </label>
+            <div class="menu-sep"></div>
+            <button id="btnOpenCatalogModal" type="button" class="menu-item" role="menuitem">Criar Índice de Catálogo</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -885,6 +1033,9 @@
           <div class="panel-header">
             <span>Mapa de Seções</span>
             <span id="labelCount">0</span>
+          </div>
+          <div class="sidebar-search-wrap">
+            <input id="labelSearchInput" type="text" class="sidebar-search-input" placeholder="Pesquisar seção..." autocomplete="off" />
           </div>
           <div id="labelsList" class="scroll-area"></div>
         </div>
@@ -902,7 +1053,13 @@
       <section class="editor-pane">
         <div class="panel-header">
           <span>Editor de Código</span>
-          <span id="cursorInfo" style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">Ln 1, Col 1</span>
+          <div class="editor-toolbar">
+            <button id="btnRun" class="btn-primary" title="Executar história (Ctrl+Enter)">▶ Executar</button>
+            <button id="btnStep" class="btn-accent" title="Executar uma instrução">>> Passo</button>
+            <button id="btnStop" class="btn-danger" title="Pausar/Parar execução">■ Parar</button>
+            <button id="btnReset" title="Reiniciar VM e limpar tela">↺ Reiniciar</button>
+            <button id="btnClearSave" title="Apagar save (efdk) do localStorage deste prg">Limpar Save</button>
+          </div>
         </div>
 
         <div class="editor-wrapper">
@@ -914,8 +1071,11 @@
           </div>
         </div>
 
-        <div id="diagnosticsBar" class="diagnostics-bar">
-          <span class="diag-ok">✓ Pronto.</span>
+        <div class="diagnostics-bar">
+          <div id="diagnosticsBar" class="diag-list">
+            <span class="diag-ok">✓ Pronto.</span>
+          </div>
+          <span id="cursorInfo" class="diag-cursor">Ln 1, Col 1</span>
         </div>
       </section>
 
@@ -994,7 +1154,7 @@
   <div id="catalogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <span id="catalogModalTitle" class="modal-title">Índice para Listagem no Catálogo (JSON)</span>
+        <span id="catalogModalTitle" class="modal-title">Criar índice para Listagem no Catálogo</span>
         <button id="btnCloseCatalogModal" type="button" class="btn-icon" title="Fechar">✕</button>
       </div>
 
@@ -1010,7 +1170,7 @@
 
           <div class="form-group">
             <label for="catTitle">title</label>
-            <input id="catTitle" type="text" placeholder="ex.: Frostpunk" />
+            <input id="catTitle" type="text" placeholder="ex.: Em busca do vale encantado" />
           </div>
 
           <div class="form-group">
@@ -1025,7 +1185,7 @@
 
           <div class="form-group">
             <label for="catAuthor">author</label>
-            <input id="catAuthor" type="text" placeholder="ex.: Estenio Garcia" />
+            <input id="catAuthor" type="text" placeholder="ex.: Jhon Due" />
           </div>
 
           <div class="form-group full">
@@ -1048,6 +1208,7 @@
       <div class="modal-footer">
         <button id="btnCopyCatalogJson" type="button" class="btn-primary">Copiar JSON</button>
         <button id="btnDownloadCatalogJson" type="button" class="btn-accent">Baixar .json</button>
+        <button id="btnClearCatalogModalFooter" type="button">Limpar</button>
         <button id="btnCloseCatalogModalFooter" type="button">Fechar</button>
       </div>
     </div>
@@ -1236,11 +1397,14 @@ halt
     const elGutter = document.getElementById("gutter");
     const elLabelsList = document.getElementById("labelsList");
     const elLabelCount = document.getElementById("labelCount");
+    const elLabelSearchInput = document.getElementById("labelSearchInput");
     const elOpcodesList = document.getElementById("opcodesList");
     const elDiagnosticsBar = document.getElementById("diagnosticsBar");
     const elCursorInfo = document.getElementById("cursorInfo");
     const elPrgBadge = document.getElementById("prgBadge");
     const elBssSuggest = document.getElementById("bssSuggest");
+    const elFileMenuPanel = document.getElementById("fileMenuPanel");
+    const elBtnFileMenu = document.getElementById("btnFileMenu");
 
     const elDisplayScreen = document.getElementById("displayScreen");
     const elChoicesArea = document.getElementById("choicesArea");
@@ -1530,12 +1694,20 @@ halt
         return `<div class="${cls.join(" ")}">${ln}</div>`;
       }).join("");
 
-      // Labels sidebar
-      elLabelCount.textContent = currentParsed.labelList.length;
-      if (currentParsed.labelList.length === 0) {
-        elLabelsList.innerHTML = `<div style="font-size:11.5px;color:var(--text-dim);padding:6px;">Nenhuma label [id] encontrada.</div>`;
+      // Labels sidebar (com filtro de pesquisa)
+      const labelFilter = (elLabelSearchInput ? elLabelSearchInput.value : "").trim().toLowerCase();
+      const filteredLabels = labelFilter
+        ? currentParsed.labelList.filter(l => l.name.toLowerCase().includes(labelFilter))
+        : currentParsed.labelList;
+
+      elLabelCount.textContent = labelFilter
+        ? `${filteredLabels.length}/${currentParsed.labelList.length}`
+        : currentParsed.labelList.length;
+
+      if (filteredLabels.length === 0) {
+        elLabelsList.innerHTML = `<div style="font-size:11.5px;color:var(--text-dim);padding:6px;">${labelFilter ? "Nenhuma seção encontrada para essa busca." : "Nenhuma label [id] encontrada."}</div>`;
       } else {
-        elLabelsList.innerHTML = currentParsed.labelList.map(l => `
+        elLabelsList.innerHTML = filteredLabels.map(l => `
           <div class="label-item" data-line="${l.line}">
             <span>[${escapeHtml(l.name)}]</span>
             <span class="line-no">L${l.line}</span>
@@ -1629,10 +1801,12 @@ halt
     const bssSuggestState = {
       open: false,
       mode: "bss", // "bss" | "label"
+      allItems: [],
       items: [],
       selectedIndex: 0,
       replaceStart: 0,
-      replaceEnd: 0
+      replaceEnd: 0,
+      searchQuery: ""
     };
 
     function getParsedBssEntries() {
@@ -1650,27 +1824,50 @@ halt
 
     function hideBssSuggest() {
       bssSuggestState.open = false;
+      bssSuggestState.allItems = [];
       bssSuggestState.items = [];
       bssSuggestState.selectedIndex = 0;
+      bssSuggestState.searchQuery = "";
       elBssSuggest.classList.remove("open");
       elBssSuggest.innerHTML = "";
     }
 
-    function renderBssSuggest() {
-      if (!bssSuggestState.open || bssSuggestState.items.length === 0) {
-        hideBssSuggest();
+    function filterBssSuggestItems(query) {
+      const q = (query || "").trim().toLowerCase();
+      bssSuggestState.searchQuery = query || "";
+      if (!q) {
+        bssSuggestState.items = bssSuggestState.allItems.slice();
+      } else if (bssSuggestState.mode === "label") {
+        bssSuggestState.items = bssSuggestState.allItems.filter(l =>
+          l.name.toLowerCase().includes(q)
+        );
+      } else {
+        bssSuggestState.items = bssSuggestState.allItems.filter(e =>
+          String(e.idx).startsWith(q) || e.text.toLowerCase().includes(q)
+        );
+      }
+      bssSuggestState.selectedIndex = 0;
+      renderBssSuggestListOnly();
+    }
+
+    function renderBssSuggestListOnly() {
+      const listEl = elBssSuggest.querySelector(".bss-suggest-list");
+      if (!listEl) return;
+
+      if (bssSuggestState.items.length === 0) {
+        listEl.innerHTML = `<div style="padding:8px;font-size:11.5px;color:var(--text-dim);">Nenhum resultado encontrado.</div>`;
         return;
       }
 
       if (bssSuggestState.mode === "label") {
-        elBssSuggest.innerHTML = bssSuggestState.items.map((item, i) => `
+        listEl.innerHTML = bssSuggestState.items.map((item, i) => `
           <div class="bss-suggest-item ${i === bssSuggestState.selectedIndex ? "active" : ""}" data-pos="${i}" role="option">
             <span class="bss-suggest-idx" style="color:var(--amber)">[${escapeHtml(item.name)}]</span>
             <span class="bss-suggest-text">L${item.line}</span>
           </div>
         `).join("");
       } else {
-        elBssSuggest.innerHTML = bssSuggestState.items.map((item, i) => `
+        listEl.innerHTML = bssSuggestState.items.map((item, i) => `
           <div class="bss-suggest-item ${i === bssSuggestState.selectedIndex ? "active" : ""}" data-pos="${i}" role="option">
             <span class="bss-suggest-idx">${item.idx}</span>
             <span class="bss-suggest-text">${escapeHtml(item.text)}</span>
@@ -1678,15 +1875,60 @@ halt
         `).join("");
       }
 
-      elBssSuggest.querySelectorAll(".bss-suggest-item").forEach(el => {
+      listEl.querySelectorAll(".bss-suggest-item").forEach(el => {
         el.addEventListener("mousedown", (e) => {
           e.preventDefault();
           applyBssSuggest(Number(el.dataset.pos));
         });
       });
 
-      const activeEl = elBssSuggest.querySelector(".bss-suggest-item.active");
+      const activeEl = listEl.querySelector(".bss-suggest-item.active");
       if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    }
+
+    function renderBssSuggest() {
+      if (!bssSuggestState.open || bssSuggestState.allItems.length === 0) {
+        hideBssSuggest();
+        return;
+      }
+
+      if (!elBssSuggest.querySelector(".bss-suggest-search")) {
+        const placeholder = bssSuggestState.mode === "label"
+          ? "Pesquisar label..."
+          : "Pesquisar texto ou índice na BSS...";
+        elBssSuggest.innerHTML = `
+          <div class="bss-suggest-search">
+            <input type="text" id="bssSuggestSearchInput" placeholder="${placeholder}" autocomplete="off" />
+          </div>
+          <div class="bss-suggest-list"></div>
+        `;
+        const searchInput = elBssSuggest.querySelector("#bssSuggestSearchInput");
+        searchInput.addEventListener("input", () => filterBssSuggestItems(searchInput.value));
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (bssSuggestState.items.length > 0) {
+              bssSuggestState.selectedIndex = (bssSuggestState.selectedIndex + 1) % bssSuggestState.items.length;
+              renderBssSuggestListOnly();
+            }
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (bssSuggestState.items.length > 0) {
+              bssSuggestState.selectedIndex = (bssSuggestState.selectedIndex - 1 + bssSuggestState.items.length) % bssSuggestState.items.length;
+              renderBssSuggestListOnly();
+            }
+          } else if (e.key === "Enter" || e.key === "Tab") {
+            e.preventDefault();
+            applyBssSuggest(bssSuggestState.selectedIndex);
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            hideBssSuggest();
+            elCodeInput.focus();
+          }
+        });
+      }
+
+      renderBssSuggestListOnly();
     }
 
     function applyBssSuggest(pos) {
@@ -1728,6 +1970,7 @@ halt
 
         bssSuggestState.open = true;
         bssSuggestState.mode = "label";
+        bssSuggestState.allItems = currentParsed.labelList.slice();
         bssSuggestState.items = filtered;
         bssSuggestState.selectedIndex = 0;
         bssSuggestState.replaceStart = pos - query.length;
@@ -1764,6 +2007,7 @@ halt
 
       bssSuggestState.open = true;
       bssSuggestState.mode = "bss";
+      bssSuggestState.allItems = allBss.slice();
       bssSuggestState.items = filtered;
       bssSuggestState.selectedIndex = 0;
       bssSuggestState.replaceStart = pos - query.length;
@@ -2223,7 +2467,14 @@ halt
     document.getElementById("btnStop").addEventListener("click", () => {
       clearTimeout(vm.timerId);
       vm.state = "stopped";
+      vm.options = [];
+      activePCLine = null;
+      elChoicesArea.innerHTML = "";
+      elInputArea.classList.remove("active");
+      elVmInputField.value = "";
       updateInspectorUI();
+      updateEditorUI();
+      showToast("Execução parada.");
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
@@ -2232,12 +2483,14 @@ halt
     });
 
     document.getElementById("btnCopy").addEventListener("click", () => {
+      elFileMenuPanel.classList.remove("open");
       elCodeInput.select();
       document.execCommand("copy");
       showToast("Código copiado!");
     });
 
     document.getElementById("btnExport").addEventListener("click", () => {
+      elFileMenuPanel.classList.remove("open");
       const name = (currentParsed.prgName || "historia") + ".arkhave";
       const blob = new Blob([elCodeInput.value], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -2250,6 +2503,7 @@ halt
     });
 
     document.getElementById("fileInput").addEventListener("change", (e) => {
+      elFileMenuPanel.classList.remove("open");
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2283,13 +2537,30 @@ halt
       runLoop();
     });
 
-    // Abas direita
+    // Menu Arquivo (dropdown)
+    elBtnFileMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      elFileMenuPanel.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!elFileMenuPanel.contains(e.target) && e.target !== elBtnFileMenu) {
+        elFileMenuPanel.classList.remove("open");
+      }
+    });
+
+    // Filtro do Mapa de Seções
+    elLabelSearchInput.addEventListener("input", () => {
+      updateEditorUI();
+    });
+
+    // Abas direita (Tela / Inspetor da VM)
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+        const targetPanel = document.getElementById(btn.dataset.tab);
+        if (targetPanel) targetPanel.classList.add("active");
       });
     });
 
@@ -2297,6 +2568,14 @@ halt
     elCodeInput.addEventListener("input", () => {
       updateEditorUI();
       updateBssSuggest();
+    });
+    elCodeInput.addEventListener("blur", (e) => {
+      if (e.relatedTarget && elBssSuggest.contains(e.relatedTarget)) return;
+      setTimeout(() => {
+        if (!elBssSuggest.contains(document.activeElement)) {
+          hideBssSuggest();
+        }
+      }, 120);
     });
     elCodeInput.addEventListener("scroll", () => {
       syncScroll();
@@ -2310,9 +2589,6 @@ halt
       if (["ArrowUp", "ArrowDown", "Enter", "Tab", "Escape"].includes(e.key)) return;
       updateCursorInfo();
       updateBssSuggest();
-    });
-    elCodeInput.addEventListener("blur", () => {
-      setTimeout(hideBssSuggest, 120);
     });
     elCodeInput.addEventListener("keydown", (e) => {
       if (bssSuggestState.open) {
@@ -2344,6 +2620,61 @@ halt
         e.preventDefault();
         document.getElementById("btnRun").click();
       }
+      // Ctrl + Shift + ArrowUp / ArrowDown: mover linha atual
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        e.preventDefault();
+        const val = elCodeInput.value;
+        const pos = elCodeInput.selectionStart || 0;
+        const lines = val.split("\n");
+        const lineIdx = val.slice(0, pos).split("\n").length - 1;
+        const col = pos - (val.lastIndexOf("\n", pos - 1) + 1);
+
+        if (e.key === "ArrowUp" && lineIdx > 0) {
+          const temp = lines[lineIdx - 1];
+          lines[lineIdx - 1] = lines[lineIdx];
+          lines[lineIdx] = temp;
+          elCodeInput.value = lines.join("\n");
+          let newPos = 0;
+          for (let i = 0; i < lineIdx - 1; i++) newPos += lines[i].length + 1;
+          newPos += Math.min(col, lines[lineIdx - 1].length);
+          elCodeInput.setSelectionRange(newPos, newPos);
+          hideBssSuggest();
+          updateEditorUI();
+          updateCursorInfo();
+        } else if (e.key === "ArrowDown" && lineIdx < lines.length - 1) {
+          const temp = lines[lineIdx + 1];
+          lines[lineIdx + 1] = lines[lineIdx];
+          lines[lineIdx] = temp;
+          elCodeInput.value = lines.join("\n");
+          let newPos = 0;
+          for (let i = 0; i < lineIdx + 1; i++) newPos += lines[i].length + 1;
+          newPos += Math.min(col, lines[lineIdx + 1].length);
+          elCodeInput.setSelectionRange(newPos, newPos);
+          hideBssSuggest();
+          updateEditorUI();
+          updateCursorInfo();
+        }
+        return;
+      }
+      // Ctrl + Shift + D: duplicar linha atual
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        const val = elCodeInput.value;
+        const pos = elCodeInput.selectionStart || 0;
+        const lineStart = val.lastIndexOf("\n", pos - 1) + 1;
+        const nextNewline = val.indexOf("\n", pos);
+        const lineEnd = nextNewline === -1 ? val.length : nextNewline;
+        const lineText = val.slice(lineStart, lineEnd);
+        const col = pos - lineStart;
+
+        elCodeInput.value = val.slice(0, lineEnd) + "\n" + lineText + val.slice(lineEnd);
+        const newPos = lineEnd + 1 + col;
+        elCodeInput.setSelectionRange(newPos, newPos);
+        hideBssSuggest();
+        updateEditorUI();
+        updateCursorInfo();
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key === "Delete") {
         e.preventDefault();
         const val = elCodeInput.value;
@@ -2374,6 +2705,11 @@ halt
       }
 
       tryAutoInsertQuotes(e);
+    });
+
+    document.getElementById("btnOpenCatalogModal").addEventListener("click", () => {
+      elFileMenuPanel.classList.remove("open");
+      openCatalogModal();
     });
 
     /* =====================================================================
@@ -2417,6 +2753,18 @@ halt
       elCatJsonPreview.textContent = getCatalogJsonText();
     }
 
+    function clearIndexBuilder(){
+      elCatId.value = generateUUID();
+      elCatTitle.value = "";
+      elCatRelease.value = "";
+      elCatType.value = "";
+      elCatAuthor.value = "";
+      elCatSinopse.value = "";
+      elCatURLImage.value = "";
+
+      updateCatalogPreview();
+    }
+
     function openCatalogModal() {
       if (!elCatId.value.trim()) {
         elCatId.value = generateUUID();
@@ -2436,9 +2784,9 @@ halt
       elCatalogModal.classList.remove("open");
     }
 
-    document.getElementById("btnOpenCatalogModal").addEventListener("click", openCatalogModal);
     document.getElementById("btnCloseCatalogModal").addEventListener("click", closeCatalogModal);
     document.getElementById("btnCloseCatalogModalFooter").addEventListener("click", closeCatalogModal);
+    document.getElementById("btnClearCatalogModalFooter").addEventListener("click", clearIndexBuilder);
 
     elCatalogModal.addEventListener("click", (e) => {
       if (e.target === elCatalogModal) closeCatalogModal();
